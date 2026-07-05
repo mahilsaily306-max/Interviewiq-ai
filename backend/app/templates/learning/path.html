@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ path.title }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <nav aria-label="breadcrumb"><ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{{ url_for('learning.dashboard') }}">Learning</a></li>
+    <li class="breadcrumb-item active">{{ path.title }}</li>
+  </ol></nav>
+  <h1>{{ path.title }}</h1>
+  <p>{{ path.description }}</p>
+  <div class="progress mb-3" style="height:8px">
+    <div class="progress-bar" style="width:{{ path.progress }}%"></div>
+  </div>
+  <div class="row g-3">
+    {% for topic in path.topics %}
+    <div class="col-12">
+      <div class="card"><div class="card-body">
+        <h5>{{ topic.title or topic }}</h5>
+        <p class="text-muted">{{ topic.description or '' }}</p>
+      </div></div>
+    </div>
+    {% endfor %}
+  </div>
+  {% if path.resources %}
+  <h3 class="mt-4">Resources</h3>
+  <div class="list-group">
+    {% for r in path.resources %}
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      <div><strong>{{ r.title }}</strong><br><small class="text-muted">{{ r.resource_type }}</small></div>
+      {% if r.url %}<a href="{{ r.url }}" target="_blank" class="btn btn-sm btn-outline-primary">Open</a>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

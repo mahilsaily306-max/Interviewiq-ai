@@ -1,0 +1,55 @@
+- name: bug
+  color: d73a4a
+  description: Something isn't working
+
+- name: documentation
+  color: 0075ca
+  description: Improvements or additions to documentation
+
+- name: enhancement
+  color: a2eeef
+  description: New feature or request
+
+- name: "good first issue"
+  color: 7057ff
+  description: Good for newcomers
+
+- name: "help wanted"
+  color: 008672
+  description: Extra attention is needed
+
+- name: security
+  color: ee0701
+  description: Security-related issues
+
+- name: performance
+  color: 0e8a16
+  description: Performance improvements
+
+- name: AI
+  color: 1d76db
+  description: AI provider or prompt related
+
+- name: backend
+  color: 0e8a16
+  description: Backend-related changes
+
+- name: frontend
+  color: 5319e7
+  description: Frontend/template-related changes
+
+- name: tests
+  color: fbca04
+  description: Testing-related
+
+- name: ci
+  color: c5def5
+  description: CI/CD pipeline changes
+
+- name: dependencies
+  color: 0366d6
+  description: Dependency updates
+
+- name: question
+  color: d876e3
+  description: Further information is requested

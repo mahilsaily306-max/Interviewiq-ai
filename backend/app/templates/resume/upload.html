@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Upload Resume - InterviewIQ AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-md-6">
+        <div class="card bg-dark border-secondary">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <i class="bi bi-file-earmark-arrow-up display-5 text-primary"></i>
+                    <h4 class="mt-2">Upload Resume</h4>
+                    <p class="text-muted">Upload your resume to get AI-powered analysis and personalized interviews</p>
+                </div>
+
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Select Resume</label>
+                        <input type="file" name="file" class="form-control bg-dark text-light border-secondary"
+                               accept=".pdf,.docx,.txt" required>
+                        <small class="text-muted">Supported formats: PDF, DOCX, TXT (Max 10MB)</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        <i class="bi bi-upload me-2"></i>Upload & Analyze
+                    </button>
+                </form>
+
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('resume.list_resumes') }}" class="text-primary text-decoration-none">
+                        View my resumes
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

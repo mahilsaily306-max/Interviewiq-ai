@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}New Interview - InterviewIQ AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-md-6">
+        <div class="card bg-dark border-secondary">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <i class="bi bi-plus-circle display-5 text-primary"></i>
+                    <h4 class="mt-2">Start New Interview</h4>
+                    <p class="text-muted">Configure your AI mock interview session</p>
+                </div>
+
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Interview Title</label>
+                        <input type="text" name="title" class="form-control bg-dark text-light border-secondary" placeholder="e.g., Google SDE Prep" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Interview Type</label>
+                        <select name="type" class="form-select bg-dark text-light border-secondary">
+                            <option value="technical">Technical</option>
+                            <option value="behavioral">Behavioral / HR</option>
+                            <option value="system_design">System Design</option>
+                            <option value="mixed">Mixed</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Target Role</label>
+                        <input type="text" name="role" class="form-control bg-dark text-light border-secondary" placeholder="e.g., Software Engineer, Data Scientist">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Target Company</label>
+                        <input type="text" name="company" class="form-control bg-dark text-light border-secondary" placeholder="e.g., Google, Microsoft (optional)">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Difficulty</label>
+                        <select name="difficulty" class="form-select bg-dark text-light border-secondary">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Upload Resume (for personalization)</label>
+                        <select name="resume_id" class="form-select bg-dark text-light border-secondary">
+                            <option value="">No resume</option>
+                            {% for resume in resumes %}
+                            <option value="{{ resume.id }}">{{ resume.original_filename }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="text-muted">
+                            <a href="{{ url_for('resume.upload') }}" class="text-primary">Upload a new resume</a>
+                        </small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        <i class="bi bi-play-fill me-2"></i>Start Interview
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

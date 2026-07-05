@@ -1,0 +1,80 @@
+{
+  "register": {
+    "method": "POST",
+    "url": "http://localhost:5000/auth/api/register",
+    "headers": { "Content-Type": "application/json" },
+    "body": {
+      "email": "candidate@example.com",
+      "username": "jane_dev",
+      "password": "SecurePass123!",
+      "full_name": "Jane Doe"
+    }
+  },
+  "login": {
+    "method": "POST",
+    "url": "http://localhost:5000/auth/api/login",
+    "headers": { "Content-Type": "application/json" },
+    "body": {
+      "email": "candidate@example.com",
+      "password": "SecurePass123!"
+    }
+  },
+  "create_interview": {
+    "method": "POST",
+    "url": "http://localhost:5000/api/interviews/create",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer <token>"
+    },
+    "body": {
+      "title": "Senior Engineer Interview",
+      "type": "technical",
+      "role": "Senior Software Engineer",
+      "company": "TechCorp Inc.",
+      "difficulty": "hard"
+    }
+  },
+  "list_interviews": {
+    "method": "GET",
+    "url": "http://localhost:5000/interviews/api/list",
+    "headers": { "Authorization": "Bearer <token>" }
+  },
+  "get_interview_questions": {
+    "method": "GET",
+    "url": "http://localhost:5000/interviews/api/1/questions",
+    "headers": { "Authorization": "Bearer <token>" }
+  },
+  "submit_answer": {
+    "method": "POST",
+    "url": "http://localhost:5000/api/interviews/1/answer",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer <token>"
+    },
+    "body": {
+      "question_id": 1,
+      "answer_text": "In my previous role at TechCorp, I led the migration from a monolith to microservices. We decomposed the application into 12 services, each owned by a small team. We used Kafka for async communication and API gateways for synchronous requests. The migration reduced deployment time by 80% and improved scalability.",
+      "time_taken": 45
+    }
+  },
+  "generate_report": {
+    "method": "POST",
+    "url": "http://localhost:5000/api/interviews/1/report",
+    "headers": { "Authorization": "Bearer <token>" }
+  },
+  "upload_resume": {
+    "method": "POST",
+    "url": "http://localhost:5000/resume/api/upload",
+    "headers": { "Authorization": "Bearer <token>" },
+    "body": "multipart/form-data with file field"
+  },
+  "get_analytics": {
+    "method": "GET",
+    "url": "http://localhost:5000/api/analytics",
+    "headers": { "Authorization": "Bearer <token>" }
+  },
+  "health_check": {
+    "method": "GET",
+    "url": "http://localhost:5000/health"
+  }
+}

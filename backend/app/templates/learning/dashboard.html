@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Learning Paths{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1>Learning Paths</h1>
+  {% if paths %}
+  <div class="row g-3">
+    {% for path in paths %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">{{ path.title }}</h5>
+          <p class="card-text text-muted">{{ path.description or '' }}</p>
+          <div class="mb-2">
+            <div class="progress" style="height:6px">
+              <div class="progress-bar" style="width:{{ path.progress }}%"></div>
+            </div>
+            <small class="text-muted">{{ path.progress|int }}% complete</small>
+          </div>
+          <span class="badge bg-{{ 'success' if path.status == 'completed' else 'primary' }}">{{ path.status }}</span>
+          <span class="badge bg-secondary">{{ path.difficulty }}</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <p class="lead text-muted">Complete an interview to generate your personalized learning path.</p>
+    <a href="{{ url_for('interviews.new_interview') }}" class="btn btn-primary">Start Interview</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

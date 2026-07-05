@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Learning{% endblock %}
+{% block content %}
+<div class="container py-5 text-center">
+  <h1>No Active Learning Path</h1>
+  <p class="lead text-muted">Complete an interview to get AI-generated learning recommendations.</p>
+  <a href="{{ url_for('interviews.new_interview') }}" class="btn btn-primary btn-lg">Start an Interview</a>
+</div>
+{% endblock %}

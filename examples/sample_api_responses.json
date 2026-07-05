@@ -1,0 +1,108 @@
+{
+  "register_success": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "message": "Registration successful",
+      "data": {
+        "user": {
+          "id": 1,
+          "uuid": "a1b2c3d4-...",
+          "email": "candidate@example.com",
+          "username": "jane_dev",
+          "full_name": "Jane Doe",
+          "is_admin": false,
+          "created_at": "2026-07-04T12:00:00+00:00"
+        },
+        "token": "eyJhbGciOiJIUzI1NiIs..."
+      }
+    }
+  },
+  "login_success": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Login successful",
+      "data": {
+        "user": { "id": 1, "email": "candidate@example.com", "username": "jane_dev", "full_name": "Jane Doe" },
+        "token": "eyJhbGciOiJIUzI1NiIs..."
+      }
+    }
+  },
+  "login_failure": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Invalid email or password"
+    }
+  },
+  "create_interview_success": {
+    "status": 201,
+    "body": {
+      "success": true,
+      "data": {
+        "id": 1,
+        "uuid": "f5e6d7c8-...",
+        "title": "Senior Engineer Interview",
+        "interview_type": "technical",
+        "role": "Senior Software Engineer",
+        "company": "TechCorp Inc.",
+        "difficulty": "hard",
+        "status": "pending",
+        "total_questions": 8,
+        "created_at": "2026-07-04T12:05:00+00:00"
+      }
+    }
+  },
+  "list_interviews": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 1,
+          "title": "Senior Engineer Interview",
+          "status": "completed",
+          "overall_score": 87,
+          "created_at": "2026-07-04T12:05:00+00:00"
+        }
+      ]
+    }
+  },
+  "get_questions": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "data": [
+        {
+          "id": 1,
+          "question_text": "Describe a time you led a complex technical migration. What challenges did you face and how did you overcome them?",
+          "question_type": "behavioral",
+          "difficulty": "medium",
+          "order": 1,
+          "answer": {
+            "answer_text": "In my previous role at TechCorp...",
+            "score": 85,
+            "feedback": "Good example with clear structure. Could elaborate on rollback strategy.",
+            "time_taken_seconds": 45
+          }
+        }
+      ]
+    }
+  },
+  "health": {
+    "status": 200,
+    "body": { "status": "healthy", "version": "1.0.0" }
+  },
+  "analytics": {
+    "status": 200,
+    "body": {
+      "total_interviews": 12,
+      "completed_interviews": 10,
+      "average_score": 78.5,
+      "total_practice_time": 340,
+      "strongest_category": "System Design",
+      "weakest_category": "Behavioral"
+    }
+  }
+}

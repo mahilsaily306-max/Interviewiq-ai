@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - InterviewIQ AI{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">
+        <i class="bi bi-speedometer2 me-2 text-primary"></i>Dashboard
+    </h4>
+    <a href="{{ url_for('interviews.new_interview') }}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>New Interview
+    </a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card bg-dark border-secondary">
+            <div class="card-body text-center">
+                <div class="fs-1 fw-bold text-primary" id="totalInterviews">0</div>
+                <div class="text-muted small">Total Interviews</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-dark border-secondary">
+            <div class="card-body text-center">
+                <div class="fs-1 fw-bold text-success" id="completedInterviews">0</div>
+                <div class="text-muted small">Completed</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-dark border-secondary">
+            <div class="card-body text-center">
+                <div class="fs-1 fw-bold text-warning" id="avgScore">0</div>
+                <div class="text-muted small">Average Score</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-dark border-secondary">
+            <div class="card-body text-center">
+                <div class="fs-1 fw-bold text-info" id="practiceTime">0</div>
+                <div class="text-muted small">Minutes Practiced</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <div class="card bg-dark border-secondary">
+            <div class="card-header bg-transparent border-secondary">
+                <h6 class="mb-0"><i class="bi bi-graph-up me-2 text-primary"></i>Progress Overview</h6>
+            </div>
+            <div class="card-body">
+                <canvas id="progressChart" height="250"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-dark border-secondary">
+            <div class="card-header bg-transparent border-secondary">
+                <h6 class="mb-0"><i class="bi bi-trophy me-2 text-warning"></i>Recent Activity</h6>
+            </div>
+            <div class="card-body">
+                <div id="recentActivity">
+                    <p class="text-muted text-center my-4">No activity yet. Start your first interview!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+async function loadDashboard() {
+    try {
+        const res = await fetch('/api/analytics');
+        const data = await res.json();
+        document.getElementById('totalInterviews').textContent = data.total_interviews || 0;
+        document.getElementById('completedInterviews').textContent = data.completed_interviews || 0;
+        document.getElementById('avgScore').textContent = Math.round(data.average_score || 0);
+        document.getElementById('practiceTime').textContent = data.total_practice_time || 0;
+    } catch(e) { console.error(e); }
+}
+loadDashboard();
+
+const ctx = document.getElementById('progressChart')?.getContext('2d');
+if (ctx) {
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [{
+                label: 'Score Trend',
+                data: [0, 0, 0, 0],
+                borderColor: '#6c5ce7',
+                backgroundColor: 'rgba(108,92,231,0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.05)' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+}
+</script>
+{% endblock %}

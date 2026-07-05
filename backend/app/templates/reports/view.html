@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}{{ report.title }} - InterviewIQ AI{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card bg-dark border-secondary">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h4 class="mb-1">{{ report.title }}</h4>
+                        <p class="text-muted mb-0">{{ report.created_at.strftime('%B %d, %Y') }}</p>
+                    </div>
+                    {% if report.overall_score is not none %}
+                    <div class="text-center">
+                        <div class="fs-1 fw-bold text-{{ 'success' if report.overall_score >= 70 else 'warning' if report.overall_score >= 40 else 'danger' }}">
+                            {{ report.overall_score|round|int }}
+                        </div>
+                        <small class="text-muted">Overall Score</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    {% if report.summary %}
+    <div class="col-12">
+        <div class="card bg-dark border-secondary">
+            <div class="card-header bg-transparent border-secondary">
+                <h6 class="mb-0"><i class="bi bi-card-text me-2 text-primary"></i>Executive Summary</h6>
+            </div>
+            <div class="card-body">
+                <p class="mb-0 text-light">{{ report.summary }}</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if report.strengths %}
+    <div class="col-md-6">
+        <div class="card bg-dark border-success border-opacity-25 h-100">
+            <div class="card-header bg-transparent border-success border-opacity-25">
+                <h6 class="mb-0 text-success"><i class="bi bi-star me-2"></i>Strengths</h6>
+            </div>
+            <div class="card-body">
+                {% set strengths = report.strengths|from_json %}
+                <ul class="list-unstyled mb-0">
+                    {% for strength in strengths %}
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>{{ strength }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if report.weaknesses %}
+    <div class="col-md-6">
+        <div class="card bg-dark border-danger border-opacity-25 h-100">
+            <div class="card-header bg-transparent border-danger border-opacity-25">
+                <h6 class="mb-0 text-danger"><i class="bi bi-exclamation-triangle me-2"></i>Areas to Improve</h6>
+            </div>
+            <div class="card-body">
+                {% set weaknesses = report.weaknesses|from_json %}
+                <ul class="list-unstyled mb-0">
+                    {% for weakness in weaknesses %}
+                    <li class="mb-2"><i class="bi bi-x-circle-fill text-danger me-2"></i>{{ weakness }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if report.recommendations %}
+    <div class="col-12">
+        <div class="card bg-dark border-warning border-opacity-25">
+            <div class="card-header bg-transparent border-warning border-opacity-25">
+                <h6 class="mb-0 text-warning"><i class="bi bi-lightbulb me-2"></i>Recommendations</h6>
+            </div>
+            <div class="card-body">
+                {% set recs = report.recommendations|from_json %}
+                <ul class="list-unstyled mb-0">
+                    {% for rec in recs %}
+                    <li class="mb-2"><i class="bi bi-arrow-right-circle-fill text-warning me-2"></i>{{ rec }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if report.learning_roadmap %}
+    <div class="col-12">
+        <div class="card bg-dark border-info border-opacity-25">
+            <div class="card-header bg-transparent border-info border-opacity-25">
+                <h6 class="mb-0 text-info"><i class="bi bi-compass me-2"></i>Learning Roadmap</h6>
+            </div>
+            <div class="card-body">
+                {% set roadmap = report.learning_roadmap|from_json %}
+                <div class="row g-3">
+                    {% for item in roadmap %}
+                    <div class="col-md-4">
+                        <div class="card bg-dark border-secondary h-100">
+                            <div class="card-body">
+                                <h6 class="text-info">Week {{ item.week }}</h6>
+                                <p class="fw-bold mb-2">{{ item.focus }}</p>
+                                {% if item.topics %}
+                                <ul class="list-unstyled small text-muted mb-2">
+                                    {% for topic in item.topics %}
+                                    <li><i class="bi bi-dot me-1"></i>{{ topic }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+                                {% if item.resources %}
+                                <small class="text-info d-block mb-1">Resources:</small>
+                                <ul class="list-unstyled small text-muted mb-0">
+                                    {% for resource in item.resources %}
+                                    <li><i class="bi bi-link-45deg me-1"></i>{{ resource }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

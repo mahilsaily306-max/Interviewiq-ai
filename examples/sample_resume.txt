@@ -1,0 +1,44 @@
+JANE DOE
+jane.doe@email.com | +1 (555) 123-4567 | linkedin.com/in/janedoe
+San Francisco, CA
+
+SUMMARY
+Senior Software Engineer with 6+ years of experience building scalable web applications.
+Proficient in Python, React, cloud infrastructure, and system design. Led teams of 4-6
+engineers delivering products used by 2M+ users.
+
+TECHNICAL SKILLS
+Languages: Python, TypeScript, JavaScript, Go, SQL
+Frameworks: Flask, Django, React, Next.js, FastAPI
+Databases: PostgreSQL, Redis, MongoDB
+Cloud: AWS (ECS, RDS, S3, Lambda), Docker, Kubernetes
+Tools: Git, GitHub Actions, Terraform, Prometheus, Grafana
+
+EXPERIENCE
+
+Senior Software Engineer — TechCorp Inc. (2022–Present)
+- Led migration of monolith to microservices, reducing deployment time by 80%
+- Designed and implemented RESTful API serving 50K+ req/min with 99.9% uptime
+- Mentored 4 junior engineers through code reviews and pair programming
+- Reduced AWS costs by 35% through right-sizing and reserved instances
+
+Software Engineer — StartupXYZ (2019–2022)
+- Built real-time data pipeline processing 10M+ events/day using Kafka and Flink
+- Developed React dashboard used by 500+ enterprise customers
+- Implemented CI/CD pipeline reducing release cycle from 2 weeks to daily
+
+Junior Developer — WebAgency (2017–2019)
+- Developed responsive web applications for 20+ clients using React and Node.js
+- Built REST APIs with Express.js and PostgreSQL
+
+EDUCATION
+B.S. Computer Science — University of California, Berkeley (2013–2017)
+GPA: 3.8/4.0 | Dean's List
+
+CERTIFICATIONS
+- AWS Solutions Architect – Professional
+- Kubernetes Administrator (CKA)
+
+PROJECTS
+- OpenSource CLI Tool — 1,200+ GitHub stars, used by 10K+ developers
+- Hackathon Winner — Best use of AI at CalHacks 2024

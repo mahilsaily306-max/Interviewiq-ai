@@ -1,0 +1,110 @@
+# -----------------------------
+# Python
+# -----------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# -----------------------------
+# Virtual Environments
+# -----------------------------
+venv/
+.venv/
+env/
+
+# -----------------------------
+# Database
+# -----------------------------
+*.db
+*.sqlite
+*.sqlite3
+
+# -----------------------------
+# Environment Variables
+# -----------------------------
+.env
+.env.*
+!.env.example
+
+# -----------------------------
+# Node.js
+# -----------------------------
+node_modules/
+**/node_modules/
+
+# Next.js
+.next/
+out/
+
+# Package Managers
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# -----------------------------
+# IDE
+# -----------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# -----------------------------
+# OS Files
+# -----------------------------
+.DS_Store
+Thumbs.db
+
+# -----------------------------
+# Uploads
+# -----------------------------
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# -----------------------------
+# Logs
+# -----------------------------
+*.log
+logs/
+
+# -----------------------------
+# Coverage
+# -----------------------------
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+coverage/
+
+# -----------------------------
+# Reports
+# -----------------------------
+*.rdb
+
+# -----------------------------
+# Build Artifacts
+# -----------------------------
+.cache/
+tmp/
+temp/
+
+# -----------------------------
+# Python Packaging
+# -----------------------------
+pip-wheel-metadata/
+
+# -----------------------------
+# Misc
+# -----------------------------
+*.bak
+*.tmp

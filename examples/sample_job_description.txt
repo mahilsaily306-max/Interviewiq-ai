@@ -1,0 +1,41 @@
+JOB TITLE: Senior Software Engineer — AI Platform
+
+COMPANY: TechCorp Inc.
+LOCATION: San Francisco, CA (Hybrid)
+TYPE: Full-time
+
+ABOUT THE ROLE
+We're looking for a Senior Software Engineer to join our AI Platform team. You will design
+and build the infrastructure that powers our machine learning products serving millions of
+users. You'll work closely with ML engineers, product managers, and infrastructure teams
+to deliver reliable, scalable systems.
+
+RESPONSIBILITIES
+- Design and implement distributed systems for real-time ML inference
+- Build and maintain RESTful APIs serving 100K+ requests per minute
+- Optimize database queries and caching strategies for sub-50ms latency
+- Collaborate with ML engineers to productionize models
+- Participate in on-call rotation and incident response
+- Mentor junior engineers through code reviews and technical guidance
+
+REQUIREMENTS
+- 5+ years of software engineering experience
+- Strong proficiency in Python, Go, or Rust
+- Deep understanding of distributed systems and microservices
+- Experience with PostgreSQL, Redis, Kafka
+- Production experience with Docker and Kubernetes
+- BS/MS in Computer Science or equivalent
+
+NICE TO HAVE
+- Experience with ML infrastructure (feature stores, model serving)
+- Contributions to open-source projects
+- Experience with streaming data systems (Kafka, Flink)
+- Familiarity with LLM APIs and prompt engineering
+
+BENEFITS
+- Competitive salary and equity package
+- Health, dental, and vision insurance
+- 401(k) matching
+- Unlimited PTO
+- Home office stipend
+- Annual learning budget ($5,000)

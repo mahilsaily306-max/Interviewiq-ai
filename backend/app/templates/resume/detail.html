@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Resume Detail - InterviewIQ AI{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card bg-dark border-secondary mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="mb-1">{{ resume.original_filename }}</h4>
+                        <p class="text-muted mb-0">
+                            <span class="badge bg-info">{{ resume.file_type.upper() }}</span>
+                            <span class="badge bg-secondary">{{ (resume.file_size / 1024)|round|int }} KB</span>
+                            <span>Uploaded {{ resume.created_at.strftime('%b %d, %Y') }}</span>
+                        </p>
+                    </div>
+                    {% if resume.ats_score is not none %}
+                    <div class="text-end">
+                        <div class="fs-2 fw-bold text-{{ 'success' if resume.ats_score >= 70 else 'warning' }}">{{ resume.ats_score }}</div>
+                        <small class="text-muted">ATS Score</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {% if resume.extracted_skills %}
+        <div class="card bg-dark border-secondary mb-3">
+            <div class="card-header bg-transparent border-secondary">
+                <h6 class="mb-0"><i class="bi bi-tools me-2 text-primary"></i>Extracted Skills</h6>
+            </div>
+            <div class="card-body">
+                {% set skills = resume.extracted_skills|from_json %}
+                {% if skills %}
+                {% for skill in skills %}
+                <span class="badge bg-secondary me-1 mb-1">{{ skill }}</span>
+                {% endfor %}
+                {% else %}
+                <p class="text-muted mb-0">No skills extracted</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card bg-dark border-secondary">
+            <div class="card-header bg-transparent border-secondary">
+                <h6 class="mb-0"><i class="bi bi-file-text me-2 text-primary"></i>Parsed Text</h6>
+            </div>
+            <div class="card-body">
+                <pre class="text-muted mb-0" style="white-space: pre-wrap; font-size: 0.85rem;">{{ resume.parsed_text[:5000] }}{% if resume.parsed_text and resume.parsed_text|length > 5000 %}...{% endif %}</pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

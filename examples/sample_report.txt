@@ -1,0 +1,41 @@
+INTERVIEW PERFORMANCE REPORT
+=============================
+Candidate: Jane Doe
+Role: Senior Software Engineer
+Company: TechCorp Inc.
+Date: 2026-07-04
+Overall Score: 87/100
+
+SCORING BREAKDOWN
+-----------------
+Technical Knowledge:    92/100
+System Design:          85/100
+Problem Solving:        90/100
+Communication:          82/100
+Cultural Fit:           84/100
+
+STRENGTHS
+---------
+- Deep expertise in Python and backend architecture
+- Strong system design skills with real-world examples
+- Excellent problem-solving approach with clear reasoning
+- Good awareness of trade-offs in technical decisions
+
+WEAKNESSES
+----------
+- Could improve explanation of distributed consensus algorithms
+- Leadership examples were somewhat vague
+- Could be more structured in behavioral responses
+
+RECOMMENDATIONS
+---------------
+1. Review distributed systems patterns (Raft, Paxos)
+2. Prepare STAR-format leadership stories
+3. Practice whiteboarding complex data pipelines
+
+LEARNING ROADMAP
+----------------
+Week 1-2: Distributed systems theory (Raft, consensus protocols)
+Week 3-4: Advanced system design (YouTube, Twitter-scale architecture)
+Week 5-6: Leadership communication frameworks
+Week 7-8: Mock interviews with feedback

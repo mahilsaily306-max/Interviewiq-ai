@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Weekly Digest</title></head>
+<body style="margin:0;padding:0;background-color:#f4f6f9;font-family:Helvetica,Arial,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f6f9;padding:20px 0">
+<tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08)">
+<tr><td style="background:linear-gradient(135deg,#4f46e5,#7c3aed);padding:32px 40px;text-align:center">
+<h1 style="color:#ffffff;margin:0;font-size:20px;font-weight:700">Weekly Digest</h1>
+<p style="color:#c4b5fd;margin:6px 0 0;font-size:14px">{{ week }}</p>
+</td></tr>
+<tr><td style="padding:32px 40px">
+<h2 style="color:#1e293b;margin:0 0 20px;font-size:18px">Hi {{ user.full_name or user.username }}, here's your weekly progress.</h2>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr>
+<td width="33%" style="padding:0 4px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr><td style="background-color:#f0fdf4;border-radius:8px;padding:16px;text-align:center;border:1px solid #bbf7d0">
+<p style="margin:0;color:#16a34a;font-size:28px;font-weight:700">{{ analytics.total_interviews }}</p>
+<p style="margin:4px 0 0;color:#166534;font-size:12px;font-weight:600">Interviews Completed</p>
+</td></tr>
+</table>
+</td>
+<td width="33%" style="padding:0 4px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr><td style="background-color:#fefce8;border-radius:8px;padding:16px;text-align:center;border:1px solid #fef08a">
+<p style="margin:0;color:#ca8a04;font-size:28px;font-weight:700">{{ "%.0f"|format(analytics.average_score) }}</p>
+<p style="margin:4px 0 0;color:#854d0e;font-size:12px;font-weight:600">Average Score</p>
+</td></tr>
+</table>
+</td>
+<td width="33%" style="padding:0 4px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+<tr><td style="background-color:#eff6ff;border-radius:8px;padding:16px;text-align:center;border:1px solid #bfdbfe">
+<p style="margin:0;color:#2563eb;font-size:28px;font-weight:700">{{ analytics.total_practice_time }}</p>
+<p style="margin:4px 0 0;color:#1e40af;font-size:12px;font-weight:600">Practice Minutes</p>
+</td></tr>
+</table>
+</td>
+</tr>
+</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px">
+<tr><td align="center">
+<table role="presentation" cellpadding="0" cellspacing="0">
+<tr><td style="background-color:#4f46e5;border-radius:6px;padding:12px 32px"><a href="{{ url_for('main.dashboard', _external=true) }}" style="color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;display:inline-block">View Full Dashboard</a></td></tr>
+</table>
+</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:20px 40px;background-color:#f8fafc;border-top:1px solid #e2e8f0;text-align:center">
+<p style="color:#94a3b8;font-size:12px;margin:0">InterviewIQ AI &bull; AI-Powered Interview Preparation</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "InterviewIQ AI API",
+    "description": "API collection for InterviewIQ AI — interview preparation platform",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/auth/api/register", "host": ["{{base_url}}"], "path": ["auth", "api", "register"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"test@example.com\", \"username\": \"testuser\", \"password\": \"password123\", \"full_name\": \"Test User\"}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/auth/api/login", "host": ["{{base_url}}"], "path": ["auth", "api", "login"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"test@example.com\", \"password\": \"password123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonData = pm.response.json();",
+              "pm.collectionVariables.set('token', jsonData.data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Profile",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/me", "host": ["{{base_url}}"], "path": ["api", "me"] }
+      }
+    },
+    {
+      "name": "Create Interview",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/interviews/create", "host": ["{{base_url}}"], "path": ["api", "interviews", "create"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Senior Engineer Interview\", \"type\": \"technical\", \"role\": \"Software Engineer\", \"company\": \"Google\", \"difficulty\": \"hard\"}"
+        }
+      }
+    },
+    {
+      "name": "List Interviews",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/interviews/api/list", "host": ["{{base_url}}"], "path": ["interviews", "api", "list"] }
+      }
+    },
+    {
+      "name": "Get Interview Questions",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/interviews/api/1/questions", "host": ["{{base_url}}"], "path": ["interviews", "api", "1", "questions"] }
+      }
+    },
+    {
+      "name": "Submit Answer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/interviews/1/answer", "host": ["{{base_url}}"], "path": ["api", "interviews", "1", "answer"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"question_id\": 1, \"answer_text\": \"I would start by understanding the requirements...\", \"time_taken\": 30}"
+        }
+      }
+    },
+    {
+      "name": "Generate Report",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/interviews/1/report", "host": ["{{base_url}}"], "path": ["api", "interviews", "1", "report"] }
+      }
+    },
+    {
+      "name": "List Reports",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/reports/api/list", "host": ["{{base_url}}"], "path": ["reports", "api", "list"] }
+      }
+    },
+    {
+      "name": "Upload Resume",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/resume/api/upload", "host": ["{{base_url}}"], "path": ["resume", "api", "upload"] },
+        "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": "examples/sample_resume.txt" }] }
+      }
+    },
+    {
+      "name": "Get Analytics",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/api/analytics", "host": ["{{base_url}}"], "path": ["api", "analytics"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" }
+  ]
+}
