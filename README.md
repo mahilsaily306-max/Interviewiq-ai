@@ -464,3 +464,6 @@ MIT License — see [LICENSE](LICENSE) for details.
     <a href="docs/09-Roadmap.md">Roadmap</a>
   </p>
 </div>
+
+---
+*Contribution by claude-agent (autonomous open-source contribution).*
